@@ -101,7 +101,7 @@ public final class DeviceModel: ObservableObject {
         links = status
 
         if hadUSB, !status.usb {
-            invalidateSession(reason: "数据线已拔出。改动还留在编辑区，插回来就能继续写。")
+            invalidateSession(reason: L("数据线已拔出。改动还留在编辑区，插回来就能继续写。"))
         } else if !hadUSB, status.usb, !connection.isConnected, !busy {
             // 插回来自动接上。有未写入的改动就只更新基线，**不动 draft**，
             // 免得把用户编到一半的东西冲掉。
@@ -151,7 +151,7 @@ public final class DeviceModel: ObservableObject {
     func clearAll(in layer: UInt8) {
         guard let list = draft[layer] else { return }
         draft[layer] = list.map { Proto.cleared(index: $0.index, layer: layer) }
-        message = "已在编辑区清空第 \(layer) 套的全部操作，点「写入旋钮」才会生效"
+        message = L("已在编辑区清空第 \(Int(layer)) 套的全部操作，点「写入旋钮」才会生效")
     }
 
     /// 某个键相对读回来的值是否有改动
@@ -187,8 +187,9 @@ public final class DeviceModel: ObservableObject {
             guard let self else { return }
             switch result {
             case .success:
-                self.message = "灯效已切换为「"
-                    + (Proto.lightModes.first { $0.mode == mode }?.name ?? "\(mode)") + "」"
+                let name = (Proto.lightModes.first { $0.mode == mode }?.name).map { L(name: $0) }
+                    ?? "\(mode)"
+                self.message = L("灯效已切换为「\(name)」")
             case .failure(let error):
                 // 写可能是写到一半失败的，光把界面变量改回去不够——
                 // 设备可能已经停在新灯效上了，补发一次旧灯效让两边对上。
@@ -197,7 +198,7 @@ public final class DeviceModel: ObservableObject {
                     self.worker.run { try session.writeLight(mode: previous, palette: palette) }
                         completion: { _ in }
                 }
-                self.errorMessage = "切换灯效失败：" + Self.friendly(error, links: self.links)
+                self.errorMessage = L("切换灯效失败：") + Self.friendly(error, links: self.links)
             }
         }
     }
@@ -231,7 +232,7 @@ public final class DeviceModel: ObservableObject {
                 self.rgbPending = nil
                 self.rgbLight = self.rgbConfirmed
                 self.dropSessionIfStale(error)
-                self.errorMessage = "调整灯光失败：" + Self.friendly(error, links: self.links)
+                self.errorMessage = L("调整灯光失败：") + Self.friendly(error, links: self.links)
             }
         }
     }
@@ -324,10 +325,10 @@ public final class DeviceModel: ObservableObject {
                                              firmware: snapshot.firmware)
                 if preservingDraft {
                     self.saved = snapshot.layers
-                    self.message = "旋钮已重新连上，未写入的改动还在"
+                    self.message = L("旋钮已重新连上，未写入的改动还在")
                 } else {
                     self.apply(layers: snapshot.layers)
-                    self.message = "已读取旋钮上的全部设置"
+                    self.message = L("已读取旋钮上的全部设置")
                 }
                 self.apply(lights: snapshot.lights)
             case .failure(let error):
@@ -344,8 +345,8 @@ public final class DeviceModel: ObservableObject {
                 // 每天都要关一次。降级成会自己消失的浮层提示，说一次就够。
                 if Self.isNotFound(error) {
                     self.message = self.links.bluetooth
-                        ? "蓝牙链路上没有配置通道，插上 USB 数据线才能读写配置"
-                        : "没找到旋钮，请插上 USB 数据线"
+                        ? L("蓝牙链路上没有配置通道，插上 USB 数据线才能读写配置")
+                        : L("没找到旋钮，请插上 USB 数据线")
                 } else {
                     self.errorMessage = Self.friendly(error, links: self.links)
                 }
@@ -364,7 +365,7 @@ public final class DeviceModel: ObservableObject {
             case .success(let (layers, lights)):
                 self.apply(layers: layers)
                 self.apply(lights: lights)
-                self.message = "已重新读取"
+                self.message = L("已重新读取")
             case .failure(let error):
                 self.dropSessionIfStale(error)
                 self.errorMessage = Self.friendly(error, links: self.links)
@@ -411,7 +412,7 @@ public final class DeviceModel: ObservableObject {
                 if rejected.isEmpty {
                     self.apply(layers: layers)
                     EventLog.shared.log("界面", "写入 \(total) 项，回读校验全部通过")
-                    self.message = "已写入 \(total) 项，回读校验通过"
+                    self.message = L("已写入 \(total) 项，回读校验通过")
                 } else {
                     // 这是最需要日志的一类问题：没报错，但配置没进去。
                     // 记下标即可定位到上面 Session.write 那几条，对照着看发了什么。
@@ -424,22 +425,21 @@ public final class DeviceModel: ObservableObject {
                     self.saved = layers
                     let names = rejected
                         .compactMap { PhysicalKey(rawValue: $0.index)?.label }
-                        .joined(separator: "、")
-                    self.errorMessage = "有 \(rejected.count) 项没有写进旋钮：\(names)。"
-                        + "你的编辑内容还在，确认数据线插好后再点一次「写入旋钮」。"
+                        .joined(separator: L("、"))
+                    self.errorMessage = L("有 \(rejected.count) 项没有写进旋钮：\(names)。你的编辑内容还在，确认数据线插好后再点一次「写入旋钮」。")
                 }
             case .failure(let error):
                 // 句柄失效的话必须断开重连，否则重试多少次都是同一个错。
                 // draft 一律保留，改动不会因为掉线而丢。
                 self.dropSessionIfStale(error)
-                self.errorMessage = "写入失败：" + Self.friendly(error, links: self.links)
+                self.errorMessage = L("写入失败：") + Self.friendly(error, links: self.links)
             }
         }
     }
 
     func discardChanges() {
         draft = saved
-        message = "已放弃未保存的改动"
+        message = L("已放弃未保存的改动")
     }
 
     /// 错误是否意味着设备句柄已作废；是的话顺手把 session 丢掉。
@@ -476,15 +476,13 @@ public final class DeviceModel: ObservableObject {
     static func friendly(_ error: Error, links: LinkStatus = LinkStatus()) -> String {
         let text = "\(error)"
         if text.contains("E00002C5") || text.lowercased().contains("exclusive") {
-            return "旋钮被别的程序占着（多半是原版 ANTICATER 软件还开着）。"
-                 + "退出它之后再点「连接旋钮」。"
+            return L("旋钮被别的程序占着（多半是原版 ANTICATER 软件还开着）。退出它之后再点「连接旋钮」。")
         }
         // 0xE00002C2 kIOReturnBadArgument / 0xE00002C0 kIOReturnNoDevice /
         // 0xE00002CD kIOReturnNotOpen —— 都是「句柄已经作废」，实测就是中途拔了线。
         if text.contains("E00002C2") || text.contains("E00002C0")
             || text.contains("E00002CD") || text.contains("E00002D9") {
-            return "和旋钮的连接已经断了（中途拔过数据线）。已自动断开，"
-                 + "插回线就会自动接上，你的改动还在编辑区。"
+            return L("和旋钮的连接已经断了（中途拔过数据线）。已自动断开，插回线就会自动接上，你的改动还在编辑区。")
         }
         if Self.isNotFound(error) {
             // 蓝牙在线时不能说「没找到旋钮」——界面上蓝牙徽标正亮着，
@@ -493,12 +491,9 @@ public final class DeviceModel: ObservableObject {
             // 读配置和写配置走的是同一条通道，一起失效。说成只有写受限，
             // 用户会合理地期待至少能读出来。
             if links.bluetooth {
-                return "旋钮正通过蓝牙连着，但配置读不到——蓝牙这条链路上没有配置通道，"
-                     + "读取和修改都只能走 USB 数据线。插上线即可，无需手动点连接。"
+                return L("旋钮正通过蓝牙连着，但配置读不到——蓝牙这条链路上没有配置通道，读取和修改都只能走 USB 数据线。插上线即可，无需手动点连接。")
             }
-            return "没找到旋钮。配置通道只存在于 USB 数据线上——只连蓝牙或 2.4G 接收器"
-                 + "都读不到也改不了。另外有些线只能充电、不能传数据，可以换一根试试。"
-                 + "确认线没问题还是连不上的话，点「查看诊断信息…」把结果发给维护者。"
+            return L("没找到旋钮。配置通道只存在于 USB 数据线上——只连蓝牙或 2.4G 接收器都读不到也改不了。另外有些线只能充电、不能传数据，可以换一根试试。确认线没问题还是连不上的话，点「查看诊断信息…」把结果发给维护者。")
         }
         return text
     }

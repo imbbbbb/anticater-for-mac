@@ -142,7 +142,10 @@ struct KnobControl: View {
         return Button { select(key) } label: {
             HStack(spacing: 7) {
                 if isDirty(key) { dirtyDot }
-                Text(shortName(key)).font(active ? Theme.Font.captionBold : Theme.Font.caption)
+                Text(shortName(key))
+                    .font(active ? Theme.Font.captionBold : Theme.Font.caption)
+                    .lineLimit(1)
+                    .fixedSize()
                 Text(summary(key))
                     .font(Theme.Font.caption)
                     .foregroundStyle(active ? Color.white : Theme.text3)
@@ -152,7 +155,7 @@ struct KnobControl: View {
             }
             .foregroundStyle(active ? Color.white : Theme.text1)
             .padding(.horizontal, 14)
-            .frame(width: 184, height: 38)
+            .frame(width: 192, height: 38)
             .background(Capsule().fill(active ? Theme.primary : Theme.card))
             .overlay(Capsule().strokeBorder(active ? .clear : Theme.separator))
             .shadow(color: .black.opacity(0.2), radius: 7, y: 4)
@@ -166,14 +169,14 @@ struct KnobControl: View {
 
     private func shortName(_ key: PhysicalKey) -> String {
         switch key {
-        case .holdRotateLeft:  return "长按左旋"
-        case .holdRotateRight: return "长按右旋"
+        case .holdRotateLeft:  return L("长按左旋")
+        case .holdRotateRight: return L("长按右旋")
         default:               return key.label
         }
     }
 
     private func label(_ key: PhysicalKey) -> String {
-        "\(key.label)，当前功能 \(summary(key))" + (isDirty(key) ? "，有未写入修改" : "")
+        L("\(key.label)，当前功能 \(summary(key))") + (isDirty(key) ? L("，有未写入修改") : "")
     }
 
     private var dirtyDot: some View {

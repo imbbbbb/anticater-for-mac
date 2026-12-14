@@ -8,6 +8,8 @@ The original app ships as an x86_64-only Qt program and therefore depends on Ros
 
 Version 1.4 · Requires macOS 13 or later · Noncommercial use only
 
+The interface is available in Simplified Chinese and English. It follows the system language by default and can also be overridden per app under System Settings → General → Language & Region → Applications (English localization contributed in [#5](../../pull/5)).
+
 ---
 
 ![Main window](docs/images/main-window.png)

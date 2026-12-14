@@ -1,0 +1,302 @@
+/* English localization.
+   Keys are the Simplified Chinese source strings, exactly as they appear in the code.
+   Interpolations become format specifiers: %@ for strings, %lld for integers. */
+
+/* ── Knob actions ── */
+"左旋转" = "Rotate Left";
+"右旋转" = "Rotate Right";
+"按压旋钮" = "Press";
+"长按左旋转" = "Hold + Rotate Left";
+"长按右旋转" = "Hold + Rotate Right";
+"逆时针拧一格" = "Turn one click counter-clockwise";
+"顺时针拧一格" = "Turn one click clockwise";
+"按下旋钮" = "Press the knob down";
+"按住旋钮再逆时针拧" = "Hold the knob down and turn counter-clockwise";
+"按住旋钮再顺时针拧" = "Hold the knob down and turn clockwise";
+"按压" = "Press";
+"长按左旋" = "Hold Left";
+"长按右旋" = "Hold Right";
+"按压旋钮：%@" = "Press: %@";
+"%@：%@" = "%1$@: %2$@";
+"%@，当前功能 %@" = "%1$@, currently %2$@";
+"，有未写入修改" = ", has unwritten changes";
+
+/* ── Action types ── */
+"键盘" = "Keyboard";
+"多媒体" = "Media";
+"鼠标" = "Mouse";
+"组合" = "Shortcut";
+"单个按键" = "Keys";
+"组合键" = "Shortcut";
+"鼠标/划屏" = "Mouse";
+
+/* ── Main window ── */
+"数据线" = "USB";
+"蓝牙" = "Bluetooth";
+"USB 线已插好，可以改配置" = "USB cable connected. Settings can be changed.";
+"USB 线没插——改配置必须插线" = "USB cable not connected. Changing settings requires the cable.";
+"旋钮已通过蓝牙连上这台电脑。蓝牙链路上没有配置通道，读写配置都要插 USB 线" = "The knob is connected to this Mac over Bluetooth. Bluetooth has no configuration channel, so reading and writing settings both require the USB cable.";
+"蓝牙未连接" = "Bluetooth not connected";
+"重新读取" = "Reload";
+"连接旋钮" = "Connect Knob";
+"放弃" = "Discard";
+"退回到旋钮上现在的设置" = "Revert to the settings currently on the knob";
+"写入中…" = "Writing…";
+"写入旋钮" = "Write to Knob";
+"连接中…" = "Connecting…";
+"仅蓝牙，读不到配置" = "Bluetooth only, settings unavailable";
+"未连接" = "Not connected";
+"未写入 · %lld 处" = "Unwritten · %lld";
+"已同步" = "In sync";
+"%@\n序列号 %@\n固件 %@" = "%1$@\nSerial %2$@\nFirmware %3$@";
+"蓝牙已连接，但配置通道只在 USB 上\n插上数据线会自动连接" = "Bluetooth is connected, but settings are only reachable over USB\nPlug in the cable and it connects automatically";
+"用 USB 数据线把旋钮接到电脑上，会自动连接" = "Connect the knob to this Mac with a USB cable and it connects automatically";
+"把 %lld 项改动写入旋钮？" = "Write %lld change(s) to the knob?";
+"写入" = "Write";
+"取消" = "Cancel";
+"会覆盖旋钮上对应操作的当前设置，写完自动回读校验。" = "This overwrites the current settings for those actions on the knob. They are read back and verified after writing.";
+"清空全部五个旋钮操作？" = "Clear all five knob actions?";
+"清空" = "Clear";
+"只改编辑区，点「写入旋钮」之前都可以撤回。" = "This only changes the editor. You can undo it any time before clicking “Write to Knob”.";
+"出错了" = "Something went wrong";
+"查看诊断信息…" = "View Diagnostics…";
+"好" = "OK";
+"清空全部配置" = "Clear All Settings";
+"把五个旋钮操作全部清空。会先弹窗确认，写入前还能撤回。" = "Clear all five knob actions. You are asked to confirm first, and can still undo before writing.";
+"这台旋钮的固件不支持灯效设置，按键配置不受影响。" = "This knob’s firmware does not support lighting settings. Key settings are not affected.";
+"灯效" = "Lighting";
+"灯光" = "Light";
+"颜色" = "Color";
+"亮度" = "Brightness";
+
+/* ── Editor ── */
+"正在读取旋钮配置…" = "Reading knob settings…";
+"蓝牙已连接，但读不到配置" = "Bluetooth connected, but settings can’t be read";
+"蓝牙链路上没有配置通道，读取和修改都只能走 USB 数据线。\n插上线会自动连接。" = "Bluetooth has no configuration channel. Reading and changing settings only work over the USB cable.\nPlug in the cable and it connects automatically.";
+"未连接旋钮" = "No Knob Connected";
+"用 USB 数据线把旋钮接到电脑，会自动连接。" = "Connect the knob to this Mac with a USB cable and it connects automatically.";
+"已改动，点右上角「写入旋钮」才会生效" = "Changed. Click “Write to Knob” at the top right to apply.";
+"正在用「%@」的方式编辑，尚未改动" = "Editing as “%@”, no changes yet";
+"改完的功能（待写入）" = "New function (not yet written)";
+"旋钮上的当前功能" = "Current function on the knob";
+"未设置" = "Not set";
+" …共 %lld 步" = " … %lld steps in total";
+"媒体动作" = "Media Action";
+"修饰键" = "Modifiers";
+"Command（Windows 上是 Win）" = "Command (Win on Windows)";
+"至少勾一个修饰键，改动才会生效。" = "Turn on at least one modifier for the change to take effect.";
+"旋钮会依次发出 %@。" = "The knob will send %@ in order.";
+"配合的按键" = "Key";
+"按键序列" = "Key Sequence";
+"按上到下依次发出，延时是发出该键之前先等待的毫秒数。" = "Keys are sent from top to bottom. The delay is how many milliseconds to wait before sending that key.";
+"还没有按键，点下面的「添加按键」开始。" = "No keys yet. Click “Add Key” below to start.";
+"这个操作目前不是键盘功能。点「添加按键」会把它改成键盘。" = "This action is not currently a keyboard function. Clicking “Add Key” changes it to keyboard.";
+"添加按键" = "Add Key";
+"删掉这一步" = "Remove this step";
+"Procreate 快捷键" = "Procreate Shortcuts";
+"名称对照为推断结果，以右侧快捷键为准。" = "Names are inferred; the shortcut shown on the right is authoritative.";
+"清空这个操作" = "Clear This Action";
+"只改编辑区，写入前可以撤回（⌘⌫）" = "Only changes the editor; can be undone before writing (⌘⌫)";
+"鼠标按键与滚轮" = "Mouse Buttons & Wheel";
+"划屏与手势" = "Swipes & Gestures";
+"旋钮上现在存的是一个没见过的鼠标动作，原始数据 %@。选一项会把它覆盖掉。" = "The knob currently stores an unrecognized mouse action, raw data %@. Choosing an item overwrites it.";
+
+/* ── Status messages and errors ── */
+"数据线已拔出。改动还留在编辑区，插回来就能继续写。" = "USB cable unplugged. Your changes are still in the editor; plug it back in to continue.";
+"已在编辑区清空第 %lld 套的全部操作，点「写入旋钮」才会生效" = "Cleared all actions of profile %lld in the editor. Click “Write to Knob” to apply.";
+"灯效已切换为「%@」" = "Lighting switched to “%@”";
+"切换灯效失败：" = "Couldn’t switch lighting: ";
+"调整灯光失败：" = "Couldn’t adjust the light: ";
+"写入失败：" = "Write failed: ";
+"旋钮已重新连上，未写入的改动还在" = "Knob reconnected. Your unwritten changes are still here.";
+"已读取旋钮上的全部设置" = "Read all settings from the knob";
+"蓝牙链路上没有配置通道，插上 USB 数据线才能读写配置" = "Bluetooth has no configuration channel. Plug in the USB cable to read or write settings.";
+"没找到旋钮，请插上 USB 数据线" = "Knob not found. Please plug in the USB cable.";
+"已重新读取" = "Reloaded";
+"已写入 %lld 项，回读校验通过" = "Wrote %lld item(s); read-back verification passed";
+"、" = ", ";
+"有 %lld 项没有写进旋钮：%@。你的编辑内容还在，确认数据线插好后再点一次「写入旋钮」。" = "%1$lld item(s) were not written to the knob: %2$@. Your edits are still here; check the cable and click “Write to Knob” again.";
+"已放弃未保存的改动" = "Unsaved changes discarded";
+"旋钮被别的程序占着（多半是原版 ANTICATER 软件还开着）。退出它之后再点「连接旋钮」。" = "The knob is in use by another program (most likely the original ANTICATER app is still open). Quit it, then click “Connect Knob”.";
+"和旋钮的连接已经断了（中途拔过数据线）。已自动断开，插回线就会自动接上，你的改动还在编辑区。" = "The connection to the knob was lost (the cable was unplugged). It has been disconnected; plug the cable back in and it reconnects automatically. Your changes are still in the editor.";
+"旋钮正通过蓝牙连着，但配置读不到——蓝牙这条链路上没有配置通道，读取和修改都只能走 USB 数据线。插上线即可，无需手动点连接。" = "The knob is connected over Bluetooth, but its settings can’t be read: Bluetooth has no configuration channel, so reading and changing settings only work over the USB cable. Just plug it in; there is no need to click Connect.";
+"没找到旋钮。配置通道只存在于 USB 数据线上——只连蓝牙或 2.4G 接收器都读不到也改不了。另外有些线只能充电、不能传数据，可以换一根试试。确认线没问题还是连不上的话，点「查看诊断信息…」把结果发给维护者。" = "Knob not found. The configuration channel only exists over the USB cable; with only Bluetooth or the 2.4G receiver, settings can be neither read nor changed. Some cables are charge-only and carry no data, so try another one. If the cable is fine and it still won’t connect, click “View Diagnostics…” and send the result to the maintainer.";
+"这台设备不支持该功能" = "This device does not support that feature";
+"没有找到 ANTICATER 设备的配置接口（检查 USB 线是否连接）" = "ANTICATER configuration interface not found (check that the USB cable is connected)";
+"打开设备失败: IOReturn 0x%08X" = "Failed to open device: IOReturn 0x%08X";
+"发送报文失败: IOReturn 0x%08X" = "Failed to send report: IOReturn 0x%08X";
+"等待设备应答超时：期望 %lld 条，只收到 %lld 条" = "Timed out waiting for the device: expected %1$lld replies, received %2$lld";
+"连不上 GitHub：%@" = "Couldn’t reach GitHub: %@";
+"GitHub 返回的内容看不懂" = "Couldn’t understand GitHub’s response";
+
+/* ── Menu bar ── */
+"旋钮已连接：数据线 + 蓝牙" = "Knob connected: USB + Bluetooth";
+"旋钮已连接：数据线" = "Knob connected: USB";
+"旋钮已连接：蓝牙（读写配置都需插线）" = "Knob connected: Bluetooth (settings require the cable)";
+"未检测到旋钮" = "No knob detected";
+"打开主窗口" = "Open Main Window";
+"开机时自动启动" = "Launch at Login";
+"系统没有接受这次设置，请到「系统设置 → 通用 → 登录项」里手动放行。" = "macOS did not accept this setting. Allow it manually in System Settings → General → Login Items.";
+"需要在「系统设置 → 登录项」里放行…" = "Needs approval in System Settings → Login Items…";
+"设置自启失败：%@" = "Couldn’t set launch at login: %@";
+"诊断信息…" = "Diagnostics…";
+"诊断信息" = "Diagnostics";
+"反馈问题…" = "Report an Issue…";
+"ANTICATER 原生版 %@" = "ANTICATER for Mac %@";
+"有新版本 %@，去下载…" = "Version %@ is available. Download…";
+"检查更新" = "Check for Updates";
+"启动时检查更新" = "Check for Updates at Launch";
+"正在检查…" = "Checking…";
+"已经是最新版本" = "You’re up to date";
+"退出 ANTICATER" = "Quit ANTICATER";
+
+/* ── Diagnostics window and report ── */
+"记录详细日志" = "Verbose Logging";
+"额外记录收发报文的十六进制内容。会包含你配置的按键与宏，用完请关掉。" = "Also records the hex contents of reports sent and received. This includes the keys and macros you configure, so turn it off when you are done.";
+"现在去复现一次问题，报文才会被记下（含按键配置）" = "Now reproduce the problem so the reports get recorded (includes key settings)";
+"刷新" = "Refresh";
+"已拷贝" = "Copied";
+"拷贝全部" = "Copy All";
+"ANTICATER 连接诊断  ——  版本 %@" = "ANTICATER connection diagnostics  —  version %@";
+"提交问题：%@" = "Report an issue: %@";
+"系统 %@" = "System %@";
+"架构 arm64（Apple Silicon 原生）" = "Architecture arm64 (native Apple Silicon)";
+"架构 %@（注意：发布版只有 arm64）" = "Architecture %@ (note: releases are arm64 only)";
+"── 结论 ──" = "── Conclusion ──";
+"✅ 找到配置通道：VID=0x%04X PID=0x%04X（%@）" = "✅ Configuration channel found: VID=0x%04X PID=0x%04X (%@)";
+"   如果 app 仍然连不上，多半是设备被别的程序占着——" = "   If the app still can’t connect, the device is most likely in use by another program.";
+"   先退出原版 ANTICATER 软件，再试一次。" = "   Quit the original ANTICATER app and try again.";
+"❌ 系统里没有任何 VID/PID 在支持列表内的 USB 设备。" = "❌ No USB device with a supported VID/PID was found.";
+"   依次排查：" = "   Check in this order:";
+"   1. 是不是用 2.4G 接收器或蓝牙连的？配置只能走 USB 数据线。" = "   1. Is it connected through the 2.4G receiver or Bluetooth? Settings only work over the USB cable.";
+"   2. 线是不是只能充电不能传数据？换一根确认能传数据的线。" = "   2. Is the cable charge-only? Try a cable known to carry data.";
+"   3. 换一个 USB 口，绕开扩展坞/Hub 直插机器。" = "   3. Try another USB port, plugged straight into the Mac without a dock or hub.";
+"   以上都排除了，说明这台硬件的 PID 不在列表里，" = "   If all of that is ruled out, this hardware’s PID is not in the list.";
+"   请把下面的完整设备清单发给维护者。" = "   Please send the full device list below to the maintainer.";
+"⚠️ 找到了本设备，但它上面没有 0xFF00/0x01 配置集合。" = "⚠️ The device was found, but it has no 0xFF00/0x01 configuration collection.";
+"   这台硬件的固件与已知型号不同，请把下面的完整清单发给维护者。" = "   This hardware’s firmware differs from the known models. Please send the full list below to the maintainer.";
+"── 本设备相关的接口（VID/PID 命中支持列表）──" = "── Interfaces of this device (VID/PID in the supported list) ──";
+"（无）" = "(none)";
+"── 系统里全部 HID 设备（共 %lld 个）──" = "── All HID devices on this system (%lld in total) ──";
+"── 本次运行的事件日志 ──" = "── Event log for this run ──";
+"（未开启详细模式，因此不含报文内容。需要的话：先在诊断窗口打开「记录详细日志」，然后重新复现一次问题，再回来拷贝——开关只对打开之后发生的操作生效，不会补全上面已有的记录。）" = "(Verbose mode is off, so report contents are not included. If you need them: turn on “Verbose Logging” in the diagnostics window, reproduce the problem again, then come back and copy. The switch only affects what happens after it is turned on; it does not fill in the entries already above.)";
+"── 把以上内容贴到 issue 里 ──" = "── Paste the above into an issue ──";
+"无名称" = "unnamed";
+"未知" = "unknown";
+"（本次运行还没有记录到事件）" = "(no events recorded in this run yet)";
+"（只保留最近 %lld 条，更早的已被覆盖）" = "(only the most recent %lld entries are kept; older ones were overwritten)";
+
+/* ── anticater-dump ── */
+"已连接  %@  序列号 %@" = "Connected  %1$@  serial %2$@";
+"握手应答  %@" = "Handshake reply  %@";
+"（这台设备没有握手）" = "(this device has no handshake)";
+"\n──────── 第 %lld 层 ────────" = "\n──────── Layer %lld ────────";
+"\n──────── 灯光 ────────" = "\n──────── Light ────────";
+"%@  颜色 #%02X%02X%02X  亮度 %d%%" = "%@  color #%02X%02X%02X  brightness %d%%";
+"开" = "On";
+"关" = "Off";
+"没有读到灯光" = "Light state could not be read";
+"未知(%lld)" = "unknown (%lld)";
+"当前灯效: %@" = "Current lighting: %@";
+"调色板 (%lld 色)" = "Palette (%lld colors)";
+"\n带 * 的是这台设备上的实体键。全程只读，未向设备写入任何数据。" = "\n* marks the physical keys on this device. Read-only: nothing was written to the device.";
+"失败: %@\n" = "Failed: %@\n";
+
+/* ── Key names ── */
+"鼠标 0x%02X" = "Mouse 0x%02X";
+"多媒体 0x%02X" = "Media 0x%02X";
+"小键盘 %lld" = "Keypad %lld";
+"小键盘 /" = "Keypad /";
+"小键盘 *" = "Keypad *";
+"小键盘 -" = "Keypad -";
+"小键盘 +" = "Keypad +";
+"小键盘 Enter" = "Keypad Enter";
+"小键盘 0" = "Keypad 0";
+"小键盘 ." = "Keypad .";
+"菜单键 ▤" = "Menu ▤";
+"右 Ctrl+" = "Right Ctrl+";
+"右 Shift+" = "Right Shift+";
+"右 Alt+" = "Right Alt+";
+"右 Win/⌘+" = "Right Win/⌘+";
+"空格" = "Space";
+"右Ctrl" = "R Ctrl";
+"右Shift" = "R Shift";
+"右Alt" = "R Alt";
+"右⌘" = "R ⌘";
+"字母" = "Letters";
+"数字" = "Numbers";
+"功能键" = "Function Keys";
+"控制" = "Control";
+"符号" = "Symbols";
+"编辑与方向" = "Editing & Arrows";
+"小键盘" = "Keypad";
+"组合前缀" = "Modifier Prefixes";
+
+/* ── Media actions ── */
+"播放/暂停" = "Play/Pause";
+"下一曲" = "Next Track";
+"上一曲" = "Previous Track";
+"停止" = "Stop";
+"静音" = "Mute";
+"音量+" = "Volume Up";
+"音量-" = "Volume Down";
+"屏幕亮度+" = "Brightness Up";
+"屏幕亮度-" = "Brightness Down";
+
+/* ── Mouse actions ── */
+"鼠标左键" = "Left Click";
+"鼠标中键" = "Middle Click";
+"鼠标右键" = "Right Click";
+"鼠标滚轮+" = "Scroll Wheel +";
+"鼠标滚轮-" = "Scroll Wheel -";
+"Ctrl + 鼠标向上" = "Ctrl + Scroll Up";
+"Ctrl + 鼠标向下" = "Ctrl + Scroll Down";
+"Shift + 鼠标向上" = "Shift + Scroll Up";
+"Shift + 鼠标向下" = "Shift + Scroll Down";
+"Alt + 鼠标向上" = "Alt + Scroll Up";
+"Alt + 鼠标向下" = "Alt + Scroll Down";
+"点赞" = "Like (double-tap)";
+"向左划屏" = "Swipe Left";
+"向右划屏" = "Swipe Right";
+"向上划屏" = "Swipe Up";
+"向下划屏" = "Swipe Down";
+
+/* ── Lighting modes ── */
+"关闭灯光" = "Off";
+"白光" = "White";
+"绿光" = "Green";
+"顺时针行走" = "Chase Clockwise";
+"逆时针行走" = "Chase Counter-clockwise";
+"流光" = "Flowing";
+
+/* ── Procreate presets ── */
+"快速菜单" = "QuickMenu";
+"调试命令" = "Debug Command";
+"画笔工具" = "Brush";
+"打开颜色面板" = "Open Colors Panel";
+"橡皮擦工具" = "Eraser";
+"打开图层面板" = "Open Layers Panel";
+"进入选区模式" = "Selection Mode";
+"进入变换模式" = "Transform Mode";
+"先前/当前颜色切换" = "Switch Previous/Current Color";
+"取色（Alt）" = "Eyedropper (Alt)";
+"取色 M（iOS 17）" = "Eyedropper M (iOS 17)";
+"清空当前图层" = "Clear Current Layer";
+"全屏切换" = "Toggle Full Screen";
+"透视参考线开关" = "Toggle Perspective Guide";
+"画笔缩小 1%" = "Brush Size -1%";
+"画笔放大 1%" = "Brush Size +1%";
+"画笔缩小 5%" = "Brush Size -5%";
+"画笔放大 5%" = "Brush Size +5%";
+"画笔缩小 10%" = "Brush Size -10%";
+"画笔放大 10%" = "Brush Size +10%";
+"色彩平衡调整" = "Color Balance";
+"拷贝" = "Copy";
+"取消选区" = "Deselect";
+"复制选区" = "Duplicate Selection";
+"打开操作菜单" = "Open Actions Menu";
+"HSB 调整" = "HSB Adjustment";
+"粘贴" = "Paste";
+"剪切" = "Cut";
+"撤销" = "Undo";
+"重做" = "Redo";

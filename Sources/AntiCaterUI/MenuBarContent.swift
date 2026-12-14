@@ -51,9 +51,9 @@ public struct MenuBarContent: View {
                         model.setLight(mode: item.mode)
                     } label: {
                         if item.mode == model.lightMode {
-                            Label(item.name, systemImage: "checkmark")
+                            Label(L(name: item.name), systemImage: "checkmark")
                         } else {
-                            Text(item.name)
+                            Text(L(name: item.name))
                         }
                     }
                 }
@@ -78,7 +78,7 @@ public struct MenuBarContent: View {
                     // 注册接口不报错不等于真的开了：被系统拦下时状态会停在原处，
                     // 这时得说实话，不能默默装成已开启。
                     launchError = (launchAtLogin == on)
-                        ? nil : "系统没有接受这次设置，请到「系统设置 → 通用 → 登录项」里手动放行。"
+                        ? nil : L("系统没有接受这次设置，请到「系统设置 → 通用 → 登录项」里手动放行。")
                 } catch {
                     launchAtLogin = LaunchAtLogin.isEnabled
                     needsApproval = LaunchAtLogin.needsApproval
@@ -142,14 +142,14 @@ public struct MenuBarContent: View {
     ///   哪怕结果是「已经是最新」或者没联网；自动检查则一律静默。
     @MainActor
     private func runUpdateCheck(announceNoUpdate: Bool) async {
-        if announceNoUpdate { updateStatus = "正在检查…" }
+        if announceNoUpdate { updateStatus = L("正在检查…") }
         switch await UpdateChecker.check() {
         case .success(.available(let version)):
             newVersion = version
             updateStatus = nil
         case .success(.upToDate):
             newVersion = nil
-            updateStatus = announceNoUpdate ? "已经是最新版本" : nil
+            updateStatus = announceNoUpdate ? L("已经是最新版本") : nil
         case .failure(let error):
             newVersion = nil
             updateStatus = announceNoUpdate ? "\(error)" : nil
@@ -158,10 +158,10 @@ public struct MenuBarContent: View {
 
     private var linkSummary: String {
         switch (model.links.usb, model.links.bluetooth) {
-        case (true, true):   return "旋钮已连接：数据线 + 蓝牙"
-        case (true, false):  return "旋钮已连接：数据线"
-        case (false, true):  return "旋钮已连接：蓝牙（读写配置都需插线）"
-        case (false, false): return "未检测到旋钮"
+        case (true, true):   return L("旋钮已连接：数据线 + 蓝牙")
+        case (true, false):  return L("旋钮已连接：数据线")
+        case (false, true):  return L("旋钮已连接：蓝牙（读写配置都需插线）")
+        case (false, false): return L("未检测到旋钮")
         }
     }
 }
