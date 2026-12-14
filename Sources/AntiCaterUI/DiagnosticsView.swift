@@ -50,7 +50,7 @@ public struct DiagnosticsView: View {
             Spacer()
 
             Button("刷新", action: refresh)
-            Button(copied ? "已拷贝" : "拷贝全部", action: copy)
+            Button(copied ? L("已拷贝") : L("拷贝全部"), action: copy)
                 .disabled(copied)
             Button("反馈问题…") { NSWorkspace.shared.open(Diagnostics.issuesPage) }
                 .keyboardShortcut(.defaultAction)

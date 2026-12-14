@@ -110,7 +110,7 @@ public struct ContentView: View {
             Picker("灯效", selection: Binding(get: { model.lightMode },
                                             set: { model.setLight(mode: $0) })) {
                 ForEach(Proto.lightModes, id: \.mode) { item in
-                    Text(item.name).tag(item.mode)
+                    Text(L(name: item.name)).tag(item.mode)
                 }
             }
             .frame(width: 220)
@@ -123,15 +123,14 @@ public struct ContentView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup {
-            linkBadge("数据线", systemImage: "cable.connector", on: model.links.usb,
+            linkBadge(L("数据线"), systemImage: "cable.connector", on: model.links.usb,
                       help: model.links.usb
-                          ? "USB 线已插好，可以改配置" : "USB 线没插——改配置必须插线")
-            linkBadge("蓝牙", systemImage: "dot.radiowaves.left.and.right",
+                          ? L("USB 线已插好，可以改配置") : L("USB 线没插——改配置必须插线"))
+            linkBadge(L("蓝牙"), systemImage: "dot.radiowaves.left.and.right",
                       on: model.links.bluetooth,
                       help: model.links.bluetooth
-                          ? "旋钮已通过蓝牙连上这台电脑。蓝牙链路上没有配置通道，"
-                            + "读写配置都要插 USB 线"
-                          : "蓝牙未连接")
+                          ? L("旋钮已通过蓝牙连上这台电脑。蓝牙链路上没有配置通道，读写配置都要插 USB 线")
+                          : L("蓝牙未连接"))
         }
 
         ToolbarItem { Spacer() }
@@ -143,7 +142,7 @@ public struct ContentView: View {
                 Button {
                     model.connection.isConnected ? model.reload() : model.connect()
                 } label: {
-                    Label(model.connection.isConnected ? "重新读取" : "连接旋钮",
+                    Label(model.connection.isConnected ? L("重新读取") : L("连接旋钮"),
                           systemImage: model.connection.isConnected
                               ? "arrow.clockwise" : "cable.connector")
                 }
@@ -164,7 +163,7 @@ public struct ContentView: View {
             Button {
                 confirmWrite = true
             } label: {
-                Text(model.busy && model.connection.isConnected ? "写入中…" : "写入旋钮")
+                Text(model.busy && model.connection.isConnected ? L("写入中…") : L("写入旋钮"))
                     .font(Theme.Font.captionBold)
                     .foregroundStyle(.white)
                     .padding(.horizontal, 14)
@@ -176,6 +175,8 @@ public struct ContentView: View {
             .keyboardShortcut("s")
             .disabled(!canWrite)
         }
+
+        ToolbarItem { LanguageToggle(hasUnwrittenChanges: model.hasChanges) }
     }
 
     /// 两条链路的在线状态，只读——用户选不了走哪条，蓝牙上本来就没有配置通道。
@@ -195,12 +196,12 @@ public struct ContentView: View {
         let (text, color): (String, Color) = {
             switch model.connection {
             case .connecting:
-                return ("连接中…", Theme.text3)
+                return (L("连接中…"), Theme.text3)
             case .disconnected:
-                return (model.links.bluetooth ? "仅蓝牙，读不到配置" : "未连接", Theme.danger)
+                return (model.links.bluetooth ? L("仅蓝牙，读不到配置") : L("未连接"), Theme.danger)
             case .connected:
-                return model.hasChanges ? ("未写入 · \(model.changeCount) 处", Theme.warning)
-                                        : ("已同步", Theme.success)
+                return model.hasChanges ? (L("未写入 · \(model.changeCount) 处"), Theme.warning)
+                                        : (L("已同步"), Theme.success)
             }
         }()
         return HStack(spacing: 6) {
@@ -218,12 +219,12 @@ public struct ContentView: View {
 
     private var connectionDetail: String {
         if case .connected(let name, let serial, let firmware) = model.connection {
-            return "\(name)\n序列号 \(serial)\n固件 \(firmware)"
+            return L("\(name)\n序列号 \(serial)\n固件 \(firmware)")
         }
         if model.links.bluetooth {
-            return "蓝牙已连接，但配置通道只在 USB 上\n插上数据线会自动连接"
+            return L("蓝牙已连接，但配置通道只在 USB 上\n插上数据线会自动连接")
         }
-        return "用 USB 数据线把旋钮接到电脑上，会自动连接"
+        return L("用 USB 数据线把旋钮接到电脑上，会自动连接")
     }
 
     // MARK: - 瞬时提示

@@ -33,15 +33,15 @@ do {
     // 用户跑 --diagnose 排障时第一眼就看到这个，像是工具自己坏了。
     // CLI 全程在主线程，close() 的同线程要求天然满足。
     defer { session.close() }
-    print("已连接  \(session.deviceName)  序列号 \(session.serialNumber ?? "-")")
+    print(L("已连接  \(session.deviceName)  序列号 \(session.serialNumber ?? "-")"))
 
     // 杰理版没有握手，返回空。
     let hello = try session.handshake()
-    print("握手应答  \(hello.isEmpty ? "（这台设备没有握手）" : hex(Array(hello.prefix(4))))")
+    print(L("握手应答  \(hello.isEmpty ? L("（这台设备没有握手）") : hex(Array(hello.prefix(4))))"))
 
     let layers = try session.readAllLayers()
     for layer in layers.keys.sorted() {
-        print("\n──────── 第 \(layer) 层 ────────")
+        print(L("\n──────── 第 \(Int(layer)) 层 ────────"))
         for binding in layers[layer] ?? [] {
             let physical = PhysicalKey(rawValue: binding.index)
             let position = physical.map { "\($0.label)" } ?? "  —  "
@@ -61,26 +61,27 @@ do {
         }
     }
 
-    print("\n──────── 灯光 ────────")
+    print(L("\n──────── 灯光 ────────"))
     if let rgb = try session.readRGBLight() {
-        print(String(format: "%@  颜色 #%02X%02X%02X  亮度 %d%%",
-                     rgb.isOn ? "开" : "关", rgb.red, rgb.green, rgb.blue, Int(rgb.brightness)))
+        print(String(format: L("%@  颜色 #%02X%02X%02X  亮度 %d%%"),
+                     rgb.isOn ? L("开") : L("关"), rgb.red, rgb.green, rgb.blue, Int(rgb.brightness)))
     } else if session is JieliSession {
-        print("没有读到灯光")
+        print(L("没有读到灯光"))
     } else {
         let light = try session.readLight()
         let palette = light.palette
-        let lightName = Proto.lightModes.first { $0.mode == light.mode }?.name ?? "未知(\(light.mode))"
-        print("当前灯效: \(lightName)")
+        let lightName = (Proto.lightModes.first { $0.mode == light.mode }?.name).map { L(name: $0) }
+            ?? L("未知(\(Int(light.mode)))")
+        print(L("当前灯效: \(lightName)"))
         if !palette.isEmpty {
-            print("调色板 (\(palette.count) 色)")
+            print(L("调色板 (\(palette.count) 色)"))
             print(palette.map { String(format: "#%02X%02X%02X", $0.r, $0.g, $0.b) }
                 .joined(separator: "  "))
         }
     }
 
-    print("\n带 * 的是这台设备上的实体键。全程只读，未向设备写入任何数据。")
+    print(L("\n带 * 的是这台设备上的实体键。全程只读，未向设备写入任何数据。"))
 } catch {
-    FileHandle.standardError.write("失败: \(error)\n".data(using: .utf8)!)
+    FileHandle.standardError.write(L("失败: \("\(error)")\n").data(using: .utf8)!)
     exit(1)
 }

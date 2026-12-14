@@ -10,7 +10,7 @@ public enum KeyNames {
         switch type {
         case .keyboard, .combo: return keyboardName(code)
         case .media:    return mediaName(code)
-        case .mouse:    return String(format: "鼠标 0x%02X", code)
+        case .mouse:    return String(format: L("鼠标 0x%02X"), code)
         case nil:       return String(format: "0x%02X", code)
         }
     }
@@ -18,7 +18,7 @@ public enum KeyNames {
     // MARK: - 键盘 (HID Usage Page 0x07)
 
     public static func keyboardName(_ code: UInt8) -> String {
-        if let named = keyboardTable[code] { return named }
+        if let named = keyboardTable[code] { return L(name: named) }
         switch code {
         case 0x04...0x1D:  // a-z
             return String(UnicodeScalar(UInt8(0x41 + code - 0x04)))
@@ -29,7 +29,7 @@ public enum KeyNames {
         case 0x68...0x73:  // F13-F24
             return "F\(code - 0x68 + 13)"
         case 0x59...0x61:  // 小键盘 1-9
-            return "小键盘 \(code - 0x59 + 1)"
+            return L("小键盘 \(Int(code - 0x59 + 1))")
         default:
             return String(format: "0x%02X", code)
         }
@@ -72,7 +72,7 @@ public enum KeyNames {
         case 0x28:        return "⏎"
         case 0x2A:        return "⌫"
         case 0x2B:        return "⇥"
-        case 0x2C:        return "空格"
+        case 0x2C:        return L("空格")
         case 0xE0, 0xE4:  return "Ctrl"
         case 0xE1, 0xE5:  return "Shift"
         case 0xE2, 0xE6:  return "Alt"
@@ -81,10 +81,10 @@ public enum KeyNames {
         case 0xF2:        return "Shift"
         case 0xF3:        return "Alt"
         case 0xF4:        return "⌘"
-        case 0xF5:        return "右Ctrl"
-        case 0xF6:        return "右Shift"
-        case 0xF7:        return "右Alt"
-        case 0xF8:        return "右⌘"
+        case 0xF5:        return L("右Ctrl")
+        case 0xF6:        return L("右Shift")
+        case 0xF7:        return L("右Alt")
+        case 0xF8:        return L("右⌘")
         case 0xF9:        return "fn"
         default:          return keyboardName(code)
         }
@@ -93,7 +93,7 @@ public enum KeyNames {
     // MARK: - 多媒体 (Consumer Page 0x0C)
 
     public static func mediaName(_ code: UInt8) -> String {
-        mediaTable[code] ?? String(format: "多媒体 0x%02X", code)
+        mediaTable[code].map { L(name: $0) } ?? String(format: L("多媒体 0x%02X"), code)
     }
 
     private static let mediaTable: [UInt8: String] = [

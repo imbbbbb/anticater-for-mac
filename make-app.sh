@@ -30,6 +30,12 @@ else
     echo "警告：Resources/AppIcon.icns 不存在，先跑 ./Tools/make-icon.sh" >&2
 fi
 
+# 译文表。源码里的中文原文就是 key，Resources/<语言>.lproj/Localizable.strings 提供译文；
+# 界面语言跟随系统，查不到译文时显示中文原文。
+for lproj in Resources/*.lproj; do
+    [ -d "$lproj" ] && cp -R "$lproj" "$APP/Contents/Resources/"
+done
+
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -40,6 +46,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleExecutable</key>        <string>AntiCater</string>
     <key>CFBundleIdentifier</key>        <string>io.github.imbbbbb.anticater</string>
     <key>CFBundleIconFile</key>          <string>AppIcon</string>
+    <key>CFBundleDevelopmentRegion</key> <string>zh-Hans</string>
     <key>CFBundlePackageType</key>       <string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key>           <string>$VERSION</string>

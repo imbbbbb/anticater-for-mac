@@ -32,8 +32,8 @@ public enum UpdateChecker {
 
         public var description: String {
             switch self {
-            case .network(let detail): return "连不上 GitHub：\(detail)"
-            case .badResponse:         return "GitHub 返回的内容看不懂"
+            case .network(let detail): return L("连不上 GitHub：\(detail)")
+            case .badResponse:         return L("GitHub 返回的内容看不懂")
             }
         }
     }

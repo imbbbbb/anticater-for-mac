@@ -7,10 +7,10 @@ enum EditorMode: String, CaseIterable, Hashable {
 
     var label: String {
         switch self {
-        case .key:   return "单个按键"
-        case .combo: return "组合键"
-        case .media: return "多媒体"
-        case .mouse: return "鼠标/划屏"
+        case .key:   return L("单个按键")
+        case .combo: return L("组合键")
+        case .media: return L("多媒体")
+        case .mouse: return L("鼠标/划屏")
         case .procreate: return "Procreate"
         }
     }
@@ -97,8 +97,7 @@ struct EditorView: View {
                     // 蓝牙亮着的时候说「未连接旋钮」会和徽标打架。
                     // 这里的实情是：连着，但这条链路上没有配置通道。
                     Text("蓝牙已连接，但读不到配置").font(Theme.Font.title)
-                    Text("蓝牙链路上没有配置通道，读取和修改都只能走 USB 数据线。\n"
-                       + "插上线会自动连接。")
+                    Text("蓝牙链路上没有配置通道，读取和修改都只能走 USB 数据线。\n插上线会自动连接。")
                 } else {
                     Text("未连接旋钮").font(Theme.Font.title)
                     Text("用 USB 数据线把旋钮接到电脑，会自动连接。")
@@ -121,9 +120,9 @@ struct EditorView: View {
     private func statusText(_ mode: EditorMode, _ binding: Proto.Binding) -> String? {
         // 改过就说改过。之前这里无论如何都写「尚未改动」——在 Procreate 页选完一条
         // 预设后仍然显示「尚未改动」，跟旋钮图上的橙点直接打架。
-        if dirty { return "已改动，点右上角「写入旋钮」才会生效" }
+        if dirty { return L("已改动，点右上角「写入旋钮」才会生效") }
         if mode == .inferred(from: binding) { return nil }
-        return "正在用「\(mode.label)」的方式编辑，尚未改动"
+        return L("正在用「\(mode.label)」的方式编辑，尚未改动")
     }
 
     private func header(_ binding: Proto.Binding, mode: EditorMode) -> some View {
@@ -139,7 +138,7 @@ struct EditorView: View {
             // 标题得跟着状态走：改过之后这里显示的已经是编辑区的值，
             // 再叫「旋钮上的当前功能」就是在骗人。
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(dirty ? "改完的功能（待写入）" : "旋钮上的当前功能")
+                Text(dirty ? L("改完的功能（待写入）") : L("旋钮上的当前功能"))
                     .foregroundStyle(Theme.text2)
                 Text(Summary.full(binding))
                     .fontWeight(.semibold)
@@ -224,9 +223,9 @@ struct EditorView: View {
 
     private func mediaSection(_ binding: Proto.Binding) -> some View {
         let current = binding.type == .media ? binding.steps.first?.code : nil
-        return CardSection(title: "媒体动作") {
+        return CardSection(title: L("媒体动作")) {
             ForEach(KeyNames.mediaChoices, id: \.code) { choice in
-                choiceRow(choice.name, selected: current == choice.code) {
+                choiceRow(L(name: choice.name), selected: current == choice.code) {
                     model.update(Proto.Binding(index: binding.index, layer: binding.layer,
                                                type: .media, code: choice.code))
                     browsing = nil
@@ -242,15 +241,15 @@ struct EditorView: View {
         let existing = Proto.combo(from: binding)
         let combo = existing ?? Proto.Combo()
 
-        CardSection(title: "修饰键") {
+        CardSection(title: L("修饰键")) {
             toggleRow("Control", comboField(binding, combo, \.ctrl))
             toggleRow("Shift",   comboField(binding, combo, \.shift))
             toggleRow("Option",  comboField(binding, combo, \.alt))
-            toggleRow("Command（Windows 上是 Win）", comboField(binding, combo, \.win))
+            toggleRow(L("Command（Windows 上是 Win）"), comboField(binding, combo, \.win))
         }
 
-        CardSection(footer: existing == nil ? "至少勾一个修饰键，改动才会生效。"
-                                            : "旋钮会依次发出 \(comboPreview(combo))。") {
+        CardSection(footer: existing == nil ? L("至少勾一个修饰键，改动才会生效。")
+                                            : L("旋钮会依次发出 \(comboPreview(combo))。")) {
             HStack {
                 Text("配合的按键")
                 Spacer()
@@ -295,7 +294,7 @@ struct EditorView: View {
     private func keyPicker(_ selection: Binding<UInt8>, groups: [KeyNames.Group]) -> some View {
         Picker("", selection: selection) {
             ForEach(groups) { group in
-                Section(group.title) {
+                Section(L(name: group.title)) {
                     ForEach(group.items) { item in
                         Text(item.name).tag(item.code)
                     }
@@ -312,11 +311,11 @@ struct EditorView: View {
         let isKeyboard = binding.type?.isKeySequence == true
         let count = isKeyboard ? Int(binding.dataLength) : 0
 
-        CardSection(title: "按键序列", trailing: "\(count) / \(Proto.macroSlots)",
-                    footer: "按上到下依次发出，延时是发出该键之前先等待的毫秒数。") {
+        CardSection(title: L("按键序列"), trailing: "\(count) / \(Proto.macroSlots)",
+                    footer: L("按上到下依次发出，延时是发出该键之前先等待的毫秒数。")) {
             if count == 0 {
-                Text(isKeyboard ? "还没有按键，点下面的「添加按键」开始。"
-                                : "这个操作目前不是键盘功能。点「添加按键」会把它改成键盘。")
+                Text(isKeyboard ? L("还没有按键，点下面的「添加按键」开始。")
+                                : L("这个操作目前不是键盘功能。点「添加按键」会把它改成键盘。"))
                     .foregroundStyle(Theme.text2)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .row()
@@ -434,10 +433,10 @@ struct EditorView: View {
         let current = Proto.preset(from: binding)
 
         // 键码经过验证，名称是推断的，所以快捷键标注常驻显示，方便以键码为准。
-        return CardSection(title: "Procreate 快捷键",
-                           footer: "名称对照为推断结果，以右侧快捷键为准。") {
+        return CardSection(title: L("Procreate 快捷键"),
+                           footer: L("名称对照为推断结果，以右侧快捷键为准。")) {
             ForEach(Proto.procreatePresets) { preset in
-                choiceRow(preset.name, detail: presetShortcut(preset),
+                choiceRow(L(name: preset.name), detail: presetShortcut(preset),
                           selected: current == preset) {
                     model.update(Proto.binding(index: binding.index,
                                                layer: binding.layer, preset: preset,
@@ -476,19 +475,18 @@ struct EditorView: View {
     private func mouseSection(_ binding: Proto.Binding) -> some View {
         let current = Proto.mouseAction(from: binding)
 
-        CardSection(title: "鼠标按键与滚轮") {
+        CardSection(title: L("鼠标按键与滚轮")) {
             mouseRows(binding, current: current, flag: 0x01)
         }
 
         let gestures = model.mouseActions.filter { $0.flag == 0x04 }
         let unknown = binding.type == .mouse && current == nil
+        let rawHex = binding.steps.prefix(5)
+            .map { String(format: "%02X", $0.code) }.joined(separator: " ")
         if !gestures.isEmpty || unknown {
-            CardSection(title: "划屏与手势",
+            CardSection(title: L("划屏与手势"),
                         footer: unknown
-                            ? "旋钮上现在存的是一个没见过的鼠标动作，原始数据 "
-                              + binding.steps.prefix(5)
-                                  .map { String(format: "%02X", $0.code) }.joined(separator: " ")
-                              + "。选一项会把它覆盖掉。"
+                            ? L("旋钮上现在存的是一个没见过的鼠标动作，原始数据 \(rawHex)。选一项会把它覆盖掉。")
                             : nil) {
                 mouseRows(binding, current: current, flag: 0x04)
             }
@@ -499,7 +497,7 @@ struct EditorView: View {
                            current: Proto.MouseAction?,
                            flag: UInt8) -> some View {
         ForEach(model.mouseActions.filter { $0.flag == flag }) { action in
-            choiceRow(action.name, selected: current == action) {
+            choiceRow(L(name: action.name), selected: current == action) {
                 model.update(Proto.binding(index: binding.index, layer: binding.layer,
                                            mouse: action))
                 browsing = nil

@@ -8,6 +8,8 @@ The original app ships as an x86_64-only Qt program and therefore depends on Ros
 
 Version 1.4 · Requires macOS 13 or later · Noncommercial use only
 
+The interface is available in Simplified Chinese and English and follows the system language.
+
 ---
 
 ![Main window](docs/images/main-window.png)
@@ -51,6 +53,8 @@ No privacy permissions such as Input Monitoring are required: the configuration 
 ## Usage
 
 **A USB cable is required both to read and to change the configuration.** The Bluetooth side is a separate HID device whose report descriptor declares only three top-level collections — digitizer, keyboard and consumer — with no vendor-defined `0xFF00` page. Reading and writing the configuration use the same channel, so neither works over Bluetooth. The original software behaves the same way here, showing only "please connect the device with a data cable".
+
+To pair over Bluetooth, long-press the knob to put it in pairing mode, then connect to it under System Settings → Bluetooth (reported by a user of the Jieli-chip version). Because the configuration is stored on the knob, the configured actions keep working over Bluetooth.
 
 The app connects automatically as soon as the cable is plugged in. The "连接旋钮" (Connect) item in the toolbar is only for cases where no plug event arrives — for example after quitting the original software that was holding the device.
 
