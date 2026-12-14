@@ -166,14 +166,14 @@ struct KnobControl: View {
 
     private func shortName(_ key: PhysicalKey) -> String {
         switch key {
-        case .holdRotateLeft:  return "长按左旋"
-        case .holdRotateRight: return "长按右旋"
+        case .holdRotateLeft:  return L("长按左旋")
+        case .holdRotateRight: return L("长按右旋")
         default:               return key.label
         }
     }
 
     private func label(_ key: PhysicalKey) -> String {
-        "\(key.label)，当前功能 \(summary(key))" + (isDirty(key) ? "，有未写入修改" : "")
+        L("\(key.label)，当前功能 \(summary(key))") + (isDirty(key) ? L("，有未写入修改") : "")
     }
 
     private var dirtyDot: some View {

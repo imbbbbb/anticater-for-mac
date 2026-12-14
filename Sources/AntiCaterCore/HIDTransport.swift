@@ -48,13 +48,13 @@ public final class HIDTransport {
         public var description: String {
             switch self {
             case .notFound:
-                return "没有找到 ANTICATER 设备的配置接口（检查 USB 线是否连接）"
+                return L("没有找到 ANTICATER 设备的配置接口（检查 USB 线是否连接）")
             case .openFailed(let r):
-                return String(format: "打开设备失败: IOReturn 0x%08X", UInt32(bitPattern: r))
+                return String(format: L("打开设备失败: IOReturn 0x%08X"), UInt32(bitPattern: r))
             case .writeFailed(let r):
-                return String(format: "发送报文失败: IOReturn 0x%08X", UInt32(bitPattern: r))
+                return String(format: L("发送报文失败: IOReturn 0x%08X"), UInt32(bitPattern: r))
             case .timeout(let expected, let got):
-                return "等待设备应答超时：期望 \(expected) 条，只收到 \(got) 条"
+                return L("等待设备应答超时：期望 \(expected) 条，只收到 \(got) 条")
             }
         }
 

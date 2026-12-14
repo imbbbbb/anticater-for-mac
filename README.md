@@ -8,6 +8,8 @@ ANTICATER 桌面音量旋钮配置工具的 macOS 原生版本。在原版 app �
 
 版本 1.4 · 要求 macOS 13 或更高版本 · 仅供非商业使用
 
+界面提供简体中文与英文，跟随系统语言。
+
 ---
 
 ![主界面](docs/images/main-window.png)

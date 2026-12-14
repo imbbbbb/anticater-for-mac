@@ -49,7 +49,7 @@ public enum DeviceSessionError: Error, CustomStringConvertible {
     /// 这台设备没有这项功能。调用方按「不支持」处理，不当成故障。
     case unsupported
 
-    public var description: String { "这台设备不支持该功能" }
+    public var description: String { L("这台设备不支持该功能") }
 }
 
 /// 找到设备，按 VID/PID 选对应的会话实现。

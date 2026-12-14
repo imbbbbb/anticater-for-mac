@@ -32,10 +32,10 @@ public enum Proto {
 
         public var label: String {
             switch self {
-            case .keyboard: return "键盘"
-            case .media:    return "多媒体"
-            case .mouse:    return "鼠标"
-            case .combo:    return "组合"
+            case .keyboard: return L("键盘")
+            case .media:    return L("多媒体")
+            case .mouse:    return L("鼠标")
+            case .combo:    return L("组合")
             }
         }
 
@@ -502,22 +502,22 @@ public enum PhysicalKey: UInt8, CaseIterable {
 
     public var label: String {
         switch self {
-        case .rotateLeft:      return "左旋转"
-        case .press:           return "按压旋钮"
-        case .rotateRight:     return "右旋转"
-        case .holdRotateLeft:  return "长按左旋转"
-        case .holdRotateRight: return "长按右旋转"
+        case .rotateLeft:      return L("左旋转")
+        case .press:           return L("按压旋钮")
+        case .rotateRight:     return L("右旋转")
+        case .holdRotateLeft:  return L("长按左旋转")
+        case .holdRotateRight: return L("长按右旋转")
         }
     }
 
 
     public var hint: String {
         switch self {
-        case .rotateLeft:      return "逆时针拧一格"
-        case .press:           return "按下旋钮"
-        case .rotateRight:     return "顺时针拧一格"
-        case .holdRotateLeft:  return "按住旋钮再逆时针拧"
-        case .holdRotateRight: return "按住旋钮再顺时针拧"
+        case .rotateLeft:      return L("逆时针拧一格")
+        case .press:           return L("按下旋钮")
+        case .rotateRight:     return L("顺时针拧一格")
+        case .holdRotateLeft:  return L("按住旋钮再逆时针拧")
+        case .holdRotateRight: return L("按住旋钮再顺时针拧")
         }
     }
 }
