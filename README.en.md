@@ -6,7 +6,7 @@ A native macOS configuration tool for the ANTICATER desktop volume knob. Built o
 
 The original app ships as an x86_64-only Qt program and therefore depends on Rosetta 2 on Apple Silicon, which is being removed in macOS 28. This project provides a native arm64 implementation with an interface redesigned to follow macOS conventions.
 
-Version 1.4 · Requires macOS 13 or later · Noncommercial use only
+Version 1.5 · Requires macOS 13 or later · Noncommercial use only
 
 The interface is available in Simplified Chinese and English. It follows the system language by default and can also be overridden per app under System Settings → General → Language & Region → Applications (English localization contributed in [#5](../../pull/5)).
 
